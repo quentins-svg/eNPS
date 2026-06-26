@@ -132,7 +132,7 @@ export default function App() {
   const totalSteps = needsFeedback ? 3 : 2;
   const currentStep = phase === "welcome" ? 0 : phase === "rating" ? 1 : phase === "feedback" ? 2 : totalSteps;
 
-  const WEBHOOK_URL = "https://voodoohr.app.n8n.cloud/webhook/enps-response";
+  const WEBHOOK_URL = "https://n8nxvoodoo.app.n8n.cloud/webhook/enps-response";
 
   const token = new URLSearchParams(window.location.search).get("t") || "";
   const quarter = new URLSearchParams(window.location.search).get("q") || "Q1-2026";
