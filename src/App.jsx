@@ -69,9 +69,9 @@ const NPSScale = ({ value, onSelect }) => {
     <div style={{ maxWidth: 420, margin: "0 auto" }}>
       <div style={{ display: "grid", gridTemplateColumns: "repeat(11, 1fr)", gap: 4, marginBottom: 8 }}>
         {[...Array(11)].map((_, i) => {
-          const active = value === i, isHov = hovered === i, t = getNPSType(i);
-          const bg = active ? BLUE : isHov ? (t === "promoter" ? "#E8F5E9" : t === "passive" ? "#FFF8E1" : "#FFEBEE") : "#fff";
-          const border = active ? BLUE : isHov ? (t === "promoter" ? "#66BB6A" : t === "passive" ? "#FFB300" : "#EF5350") : "#E5E5E5";
+          const active = value === i, isHov = hovered === i;
+          const bg = active ? BLUE : isHov ? BLUE_LIGHT : "#fff";
+          const border = active ? BLUE : isHov ? BLUE : "#E5E5E5";
           return (
             <button key={i} onClick={() => onSelect(i)} onMouseEnter={() => setHovered(i)} onMouseLeave={() => setHovered(null)}
               style={{ width: "100%", aspectRatio: "1", borderRadius: 9, border: `${active ? 2 : 1}px solid ${border}`, background: bg, color: active ? "#fff" : "#000", fontSize: 13, fontWeight: 700, cursor: "pointer", transition: "all 0.2s cubic-bezier(0.16,1,0.3,1)", transform: active ? "scale(1.1)" : isHov ? "scale(1.05) translateY(-2px)" : "scale(1)", boxShadow: active ? "0 4px 16px rgba(0,82,255,0.3)" : isHov ? "0 2px 8px rgba(0,0,0,0.08)" : "none", fontFamily: "inherit", position: "relative", padding: 0 }}>
@@ -84,8 +84,8 @@ const NPSScale = ({ value, onSelect }) => {
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "0 2px" }}>
         <span style={{ fontSize: 10, color: "#CCC", fontWeight: 500 }}>Not at all</span>
         {display !== null && display !== undefined && (
-          <span style={{ fontSize: 12, fontWeight: 700, animation: "fadeScale 0.3s ease", color: getNPSType(display) === "promoter" ? "#2E7D32" : getNPSType(display) === "passive" ? "#F57F17" : "#C62828" }}>
-            {display}/10 · {getNPSLabel(display)}
+          <span style={{ fontSize: 12, fontWeight: 700, animation: "fadeScale 0.3s ease", color: "#000" }}>
+            {display}/10
           </span>
         )}
         <span style={{ fontSize: 10, color: "#CCC", fontWeight: 500 }}>Absolutely</span>
@@ -128,7 +128,7 @@ export default function App() {
   const [fbError, setFbError] = useState(false);
   const feedbackRef = useRef({ start: "", keep: "", drop: "" });
 
-  const needsFeedback = rating !== null && rating <= 8;
+  const needsFeedback = rating !== null;
   const totalSteps = needsFeedback ? 3 : 2;
   const currentStep = phase === "welcome" ? 0 : phase === "rating" ? 1 : phase === "feedback" ? 2 : totalSteps;
 
@@ -143,7 +143,7 @@ export default function App() {
   };
 
   const handleSubmit = async () => {
-    if (rating !== null && rating <= 8 && !hasFeedback()) {
+    if (rating !== null && !hasFeedback()) {
       setFbError(true);
       return;
     }
@@ -172,11 +172,7 @@ export default function App() {
 
   const handleRatingNext = () => {
     if (rating === null) return;
-    if (rating <= 8) {
-      setPhase("feedback");
-    } else {
-      handleSubmit();
-    }
+    setPhase("feedback");
   };
 
   return (
@@ -240,11 +236,8 @@ export default function App() {
             {rating !== null && (
               <div style={{ marginTop: 28, animation: "fadeScale 0.3s ease", textAlign: "center" }}>
                 <Btn onClick={handleRatingNext} disabled={submitting} style={{ padding: "14px 48px", borderRadius: 12, fontSize: 14 }}>
-                  {rating <= 8 ? "Next — share feedback" : (submitting ? "Submitting..." : "Submit")}
+                  Next — share feedback
                 </Btn>
-                {rating >= 9 && (
-                  <p style={{ fontSize: 11, color: "#BBB", textAlign: "center", marginTop: 10 }}>Great to hear! Your positive score will be recorded anonymously.</p>
-                )}
               </div>
             )}
           </div>
